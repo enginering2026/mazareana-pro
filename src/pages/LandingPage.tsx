@@ -371,7 +371,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin, hardwareI
               { value: 500, suffix: '+', label: 'مربي وتاجر نشط', color: 'blue' },
               { value: 20000, suffix: '+', label: 'دورة تسمين مسجلة', color: 'emerald' },
               { value: 100, suffix: '%', label: 'يعمل بدون إنترنت', color: 'purple' },
-              { value: 30, suffix: ' ج.م', label: 'سعر الاشتراك الشهري', color: 'amber' },
+              { value: 59, suffix: ' ج.م', label: 'سعر الاشتراك الشهري', color: 'amber' },
             ].map(item => (
               <StatCard key={item.label} {...item} started={stats.inView} />
             ))}
@@ -602,7 +602,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin, hardwareI
               <div className="inline-block bg-slate-800 text-slate-300 text-xs font-bold px-3 py-1 rounded-full mb-4">مرونة كاملة</div>
               <h3 className="text-xl font-black text-white">الباقة الشهرية</h3>
               <div className="mt-4 mb-6 flex items-end gap-2">
-                <span className="text-5xl font-black text-white">٣٠</span>
+                <span className="text-5xl font-black text-white">٥٩</span>
                 <span className="text-sm text-slate-400 font-bold mb-1">جنيه / شهر</span>
               </div>
               <ul className="space-y-3 text-sm text-slate-300 font-semibold mb-8 flex-1">
@@ -610,31 +610,32 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin, hardwareI
                   <li key={f} className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />{f}</li>
                 ))}
               </ul>
-              <button onClick={() => openWhatsApp('الباقة الشهرية')}
+              <button onClick={() => openWhatsApp('الباقة الشهرية (٥٩ ج.م)')}
                 className="w-full py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm transition cursor-pointer">
-                اشترك في الشهرية (٣٠ ج.م)
+                اشترك في الشهرية (٥٩ ج.م)
               </button>
             </div>
 
             {/* Yearly – most popular */}
             <div className="relative bg-gradient-to-b from-blue-950/70 to-slate-900 border-2 border-blue-500 rounded-3xl p-7 flex flex-col shadow-2xl shadow-blue-950/60 hover:-translate-y-2 transition-all duration-300">
               <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-blue-500 to-indigo-500 text-white px-5 py-1.5 rounded-full text-xs font-black shadow-lg whitespace-nowrap">
-                👑 الأكثر طلباً • وفّر ١١٠ ج.م
+                👑 الأكثر طلباً • وفّر ٢٧١ ج.م
               </div>
               <div className="inline-block bg-blue-500/20 text-blue-300 text-xs font-bold px-3 py-1 rounded-full mb-4 mt-2">سنة كاملة • راحة بال</div>
               <h3 className="text-2xl font-black text-white">الباقة السنوية</h3>
-              <div className="mt-4 mb-6 flex items-end gap-2">
-                <span className="text-5xl font-black text-white">٢٥٠</span>
+              <div className="mt-4 mb-1 flex items-end gap-2">
+                <span className="text-5xl font-black text-white">٤٤٩</span>
                 <span className="text-sm text-slate-300 font-bold mb-1">جنيه / سنة</span>
               </div>
+              <div className="text-xs text-slate-400 line-through mb-5">بدلاً من ٧٢٠ ج.م • خصم ٣٨٪</div>
               <ul className="space-y-3 text-sm text-slate-200 font-semibold mb-8 flex-1">
-                {['٣٦٥ يوم تفعيل مستمر','توفير ٣٠% عن الشهرية','تحديثات مجانية','دعم فني أولوية'].map(f => (
+                {['٣٦٥ يوم تفعيل مستمر','توفير ٣٨% (≈ ٣٧ ج.م/شهر فقط)','تحديثات مجانية','دعم فني أولوية'].map(f => (
                   <li key={f} className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />{f}</li>
                 ))}
               </ul>
-              <button onClick={() => openWhatsApp('الباقة السنوية')}
+              <button onClick={() => openWhatsApp('الباقة السنوية (٤٤٩ ج.م)')}
                 className="w-full py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-sm shadow-lg shadow-blue-600/30 transition cursor-pointer">
-                اشترك في السنوية (٢٥٠ ج.م)
+                اشترك في السنوية (٤٤٩ ج.م)
               </button>
             </div>
 
@@ -645,18 +646,18 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin, hardwareI
               </div>
               <h3 className="text-xl font-black text-white">مدى الحياة</h3>
               <div className="mt-4 mb-1 flex items-end gap-2">
-                <span className="text-4xl font-black text-white">١,٣٥٠</span>
+                <span className="text-4xl font-black text-white">٩٩٩</span>
                 <span className="text-sm text-slate-400 font-bold mb-1">جنيه</span>
               </div>
-              <div className="text-xs text-slate-500 line-through mb-5">الأصلي: ٤,٥٠٠ ج.م • خصم ٧٠٪</div>
+              <div className="text-xs text-slate-500 line-through mb-5">بدلاً من ٢,٢٠٠ ج.م • خصم ٥٥٪</div>
               <ul className="space-y-3 text-sm text-slate-300 font-semibold mb-8 flex-1">
                 {['امتلاك دائم للبرنامج','بدون أي اشتراك مستقبلي','أولوية الدعم الفني','تحديثات مدى الحياة'].map(f => (
                   <li key={f} className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />{f}</li>
                 ))}
               </ul>
-              <button onClick={() => openWhatsApp('باقة مدى الحياة')}
+              <button onClick={() => openWhatsApp('باقة مدى الحياة (٩٩٩ ج.م)')}
                 className="w-full py-3.5 rounded-2xl bg-purple-700 hover:bg-purple-600 text-white font-extrabold text-sm transition cursor-pointer">
-                امتلكه مدى الحياة (١,٣٥٠ ج.م)
+                امتلكه مدى الحياة (٩٩٩ ج.م)
               </button>
             </div>
 
@@ -756,7 +757,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin, hardwareI
             <span className="text-transparent bg-clip-text bg-gradient-to-l from-emerald-400 to-blue-400">الذين وثقوا في مزارعنا برو</span>
           </h2>
           <p className="text-sm sm:text-base text-blue-100 max-w-xl mx-auto mb-10 font-medium">
-            ابدأ بالتحميل أو التواصل معنا الآن. اشتراك بـ ٣٠ ج.م فقط ولا مخاطرة!
+            ابدأ بالتحميل أو التواصل معنا الآن. اشتراك يبدأ من ٥٩ ج.م فقط ولا مخاطرة!
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button onClick={() => openWhatsApp('اشتراك من Bottom CTA')}

@@ -21,7 +21,7 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
   {
     id: 'monthly',
     name: 'الباقة الشهرية',
-    price: 30,
+    price: 59,
     period: 'شهرياً (٣٠ يوماً)',
     durationDays: 30,
     popular: false,
@@ -35,13 +35,13 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
   {
     id: 'yearly',
     name: 'الباقة السنوية',
-    price: 250,
+    price: 449,
     period: 'سنوياً (٣٦٥ يوماً)',
     durationDays: 365,
     popular: true,
     features: [
       'صلاحية لمدة سنة كاملة قابلة للتجديد',
-      'وفر أكثر من 110 جنيه مقارنة بالشهري',
+      'بدلاً من 720 ج.م (وفّر 271 ج.م مقارنة بالشهري)',
       'إدارة جميع المزارع والعمليات بلا حدود',
       'المزامنة السحابية الكاملة والتقارير الاحترافية',
       'تحديثات النظام طوال فترة الاشتراك'
@@ -50,11 +50,12 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
   {
     id: 'lifetime',
     name: 'الترخيص الدائم (مدى الحياة)',
-    price: 1350,
+    price: 999,
     period: 'دفعة واحدة للأبد',
     durationDays: null,
     popular: false,
     features: [
+      'عرض خاص بدلاً من 2,200 ج.م (خصم 55%)',
       'استخدام مفتوح لمدى الحياة بدون أي تجديد',
       'إدارة عدد لا نهائي من المزارع والعنابر',
       'النسخ الاحتياطي ومشاركة واتساب وPDF',
@@ -208,7 +209,7 @@ export const applyInstantActivation = (
       txId,
       deviceId,
       planId,
-      amount: planId === 'lifetime' ? 1350 : planId === 'yearly' ? 250 : 30,
+      amount: planId === 'lifetime' ? 999 : planId === 'yearly' ? 449 : 59,
       method,
       payerPhone: payerPhone || '',
       status: 'success',
