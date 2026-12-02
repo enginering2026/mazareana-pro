@@ -28,7 +28,7 @@ import {
   Play,
 } from 'lucide-react';
 
-export const APK_DOWNLOAD_URL = 'https://www.mediafire.com/file/vsl077zreym4guk/MazareanaPro.apk/file';
+export const APK_DOWNLOAD_URL = 'https://www.mediafire.com/file/p083uzl6rziy3t4/MazareanaPro.apk/file';
 
 // ─── Hook: scroll-triggered reveal ───────────────────────────────────────────
 function useInView(threshold = 0.15) {
