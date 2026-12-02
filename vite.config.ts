@@ -5,9 +5,11 @@ import { componentTagger } from "lovable-tagger";
 import { VitePWA } from "vite-plugin-pwa";
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  // GitHub Pages: يعمل تحت /mazareana-pro/
-  base: mode === 'production' ? '/mazareana-pro/' : '/',
+export default defineConfig(({ mode }) => {
+  const isCapacitor = mode === 'android' || process.env.CAPACITOR === 'true';
+  return {
+  // GitHub Pages: يعمل تحت /mazareana-pro/، أما تطبيق الأندرويد Capacitor فيعمل من الجذر /
+  base: isCapacitor ? '/' : (mode === 'production' ? '/mazareana-pro/' : '/'),
   server: {
     host: "::",
     port: 8080,
@@ -16,7 +18,7 @@ export default defineConfig(({ mode }) => ({
     react(),
     mode === 'development' &&
     componentTagger(),
-    VitePWA({
+    !isCapacitor && VitePWA({
       registerType: "autoUpdate",
       includeAssets: ["favicon.png", "favicon.ico", "logo.png"],
       manifest: {
@@ -119,4 +121,5 @@ export default defineConfig(({ mode }) => ({
       },
     },
   },
-}));
+  };
+});

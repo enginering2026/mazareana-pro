@@ -9,6 +9,15 @@ import { ActivationWrapper } from "@/components/ActivationWrapper";
 import { OnboardingSetup } from "@/components/OnboardingSetup";
 import LandingPage from "./pages/LandingPage";
 import { Loader2 } from "lucide-react";
+import { Capacitor } from "@capacitor/core";
+
+const isNativeApp = (): boolean =>
+  typeof window !== "undefined" &&
+  Boolean(
+    (window as any).AndroidBridge ||
+      (window as any).AndroidSpeech ||
+      Capacitor.isNativePlatform()
+  );
 
 
 // Background tab preloader: runs shortly after Dashboard paints to preload all tabs into memory
@@ -42,13 +51,16 @@ function AndroidBackHandler() {
         return true;
       }
 
-      // 2. If the user is on any subpage (not root "/"), navigate back one step!
-      if (location.pathname !== "/") {
+      // 2. If the user is on any subpage (not home), navigate back one step!
+      const isHome = isNativeApp()
+        ? location.pathname === "/app" || location.pathname === "/"
+        : location.pathname === "/";
+      if (!isHome) {
         navigate(-1);
         return true;
       }
 
-      // 3. User is on the root "/" and no dialog is open:
+      // 3. User is on home and no dialog is open:
       // Return false so Android MainActivity handles the double-tap to exit confirmation!
       return false;
     };
@@ -143,7 +155,7 @@ const App = () => (
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/auth" element={<Auth />} />
-            <Route path="/" element={<LandingPage />} />
+            <Route path="/" element={isNativeApp() ? <Navigate to="/app" replace /> : <LandingPage />} />
             <Route path="/landing" element={<LandingPage />} />
             <Route path="/app" element={
               <ProtectedRoute>
