@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { LandingPage } from '@/pages/LandingPage';
 import {
   Crown,
   Check,
@@ -457,15 +456,13 @@ export const ActivationScreen: React.FC<{
   isTampered?: boolean;
 }> = ({ hardwareId: propHardwareId, onSuccess, triggerToast, expiredNotice, isTampered }) => {
   const [hardwareId, setHardwareId] = useState(propHardwareId || getPersistentDeviceId());
-  const initialView = () => {
-    if (typeof window !== 'undefined') {
-      if (window.location.hash.includes('login')) return 'login';
-      if (window.location.hash.includes('plans')) return 'plans';
-      if ((window as any).AndroidBridge) return 'login';
+  const initialView = (): 'login' | 'plans' => {
+    if (typeof window !== 'undefined' && window.location.hash.includes('plans')) {
+      return 'plans';
     }
-    return 'landing';
+    return 'login';
   };
-  const [view, setView] = useState<'login' | 'plans' | 'landing'>(initialView);
+  const [view, setView] = useState<'login' | 'plans'>(initialView);
   const [selectedPlanId, setSelectedPlanId] = useState('yearly');
   const [isPaymentSheetOpen, setIsPaymentSheetOpen] = useState(false);
 
@@ -659,26 +656,7 @@ export const ActivationScreen: React.FC<{
   };
 
   /* =========================================================
-     الشاشة الأولى: شاشة الموقع التعريفي (Landing Page)
-     ========================================================= */
-  if (view === 'landing') {
-    return (
-      <LandingPage
-        onOpenLogin={() => {
-          setView('login');
-          triggerHaptic('light');
-        }}
-        onOpenPlans={() => {
-          setView('plans');
-          triggerHaptic('light');
-        }}
-        hardwareId={hardwareId}
-      />
-    );
-  }
-
-  /* =========================================================
-     الشاشة الثانية: شاشة تسجيل الدخول بكود التفعيل (Login Screen)
+     الشاشة الأولى: شاشة تسجيل الدخول بكود التفعيل (Login Screen)
      مطابقة تماماً للصورة الثالثة media_1794505057785_30dbd6c8.jpg
      ========================================================= */
   if (view === 'login') {
@@ -690,7 +668,8 @@ export const ActivationScreen: React.FC<{
             <button
               type="button"
               onClick={() => {
-                setView('landing');
+                window.location.hash = '#/';
+                window.scrollTo(0, 0);
                 triggerHaptic('light');
               }}
               className="text-blue-200 hover:text-white flex items-center gap-1.5 transition cursor-pointer py-1"
@@ -912,7 +891,8 @@ export const ActivationScreen: React.FC<{
           <button
             type="button"
             onClick={() => {
-              setView('landing');
+              window.location.hash = '#/';
+              window.scrollTo(0, 0);
               triggerHaptic('light');
             }}
             className="text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition cursor-pointer py-1"

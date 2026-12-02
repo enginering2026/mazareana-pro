@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   TrendingUp,
   ShieldCheck,
@@ -105,6 +106,7 @@ interface LandingPageProps {
 }
 
 export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin, hardwareId = 'MZ-DEMO-2026' }) => {
+  const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeScreen, setActiveScreen] = useState(0);
@@ -134,7 +136,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin, hardwareI
     window.open(`https://wa.me/2${primaryPhone}?text=${text}`, '_blank');
   };
 
-  const handleOpenApp = () => { window.location.hash = '#/app'; };
+  const handleOpenApp = () => {
+    if (onOpenLogin) {
+      onOpenLogin();
+      return;
+    }
+    window.scrollTo(0, 0);
+    navigate('/app');
+  };
 
   const screens = [
     { src: `${BASE}screens/dashboard.jpg`,  label: 'لوحة التحكم الرئيسية',  color: 'blue' },
